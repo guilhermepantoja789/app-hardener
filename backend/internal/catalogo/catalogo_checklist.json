@@ -1,0 +1,162 @@
+[
+  {
+    "id": "auth-01",
+    "categoria": "Autenticação",
+    "eixo_disciplina": "Segurança de Aplicações Web e Móveis",
+    "pergunta": "As senhas são armazenadas com hash forte e salt único (ex.: Argon2id ou bcrypt)?",
+    "severidade_padrao": "critica",
+    "recomendacao_padrao": "Substituir hashes fracos (MD5/SHA1/texto puro) por Argon2id ou bcrypt com fator de custo adequado."
+  },
+  {
+    "id": "auth-02",
+    "categoria": "Autenticação",
+    "eixo_disciplina": "Segurança de Aplicações Web e Móveis",
+    "pergunta": "Existe proteção contra força bruta no login (rate limiting ou bloqueio temporário)?",
+    "severidade_padrao": "alta",
+    "recomendacao_padrao": "Aplicar rate limiting por IP/usuário no endpoint de login e atraso progressivo após falhas consecutivas."
+  },
+  {
+    "id": "auth-03",
+    "categoria": "Autenticação",
+    "eixo_disciplina": "Segurança de Aplicações Web e Móveis",
+    "pergunta": "Cookies de sessão utilizam as flags HttpOnly, Secure e SameSite?",
+    "severidade_padrao": "alta",
+    "recomendacao_padrao": "Configurar todos os cookies de autenticação com HttpOnly=true, Secure=true e SameSite=Lax ou Strict."
+  },
+  {
+    "id": "auth-04",
+    "categoria": "Autenticação",
+    "eixo_disciplina": "Projeto e Desenvolvimento de Código Seguro",
+    "pergunta": "Tokens de sessão ou JWT possuem expiração curta e mecanismo de invalidação no logout?",
+    "severidade_padrao": "media",
+    "recomendacao_padrao": "Definir expiração curta para tokens de acesso e invalidar sessões no servidor ao encerrar a sessão."
+  },
+  {
+    "id": "autz-01",
+    "categoria": "Autorização",
+    "eixo_disciplina": "Segurança de Aplicações Web e Móveis",
+    "pergunta": "Todas as rotas privadas validam autorização no servidor a cada requisição (sem confiar apenas no frontend)?",
+    "severidade_padrao": "critica",
+    "recomendacao_padrao": "Adicionar middleware de autorização no backend verificando perfil/permissão em todas as rotas protegidas."
+  },
+  {
+    "id": "autz-02",
+    "categoria": "Autorização",
+    "eixo_disciplina": "Segurança de Aplicações Web e Móveis",
+    "pergunta": "Os endpoints verificam se o recurso acessado pertence ao usuário autenticado (prevenção contra IDOR)?",
+    "severidade_padrao": "critica",
+    "recomendacao_padrao": "Validar ownership no banco de dados (WHERE id = ? AND usuario_id = ?) antes de retornar ou alterar registros."
+  },
+  {
+    "id": "autz-03",
+    "categoria": "Autorização",
+    "eixo_disciplina": "Segurança de Redes",
+    "pergunta": "Painéis administrativos e rotas internas estão isolados ou exigem autenticação reforçada?",
+    "severidade_padrao": "alta",
+    "recomendacao_padrao": "Restringir rotas administrativas por rede/VPN ou exigir MFA e controle estrito de perfil."
+  },
+  {
+    "id": "autz-04",
+    "categoria": "Autorização",
+    "eixo_disciplina": "Projeto e Desenvolvimento de Código Seguro",
+    "pergunta": "A aplicação segue o princípio do menor privilégio nas permissões de usuários e serviços?",
+    "severidade_padrao": "media",
+    "recomendacao_padrao": "Revisar papéis e conceder apenas as permissões mínimas necessárias para cada perfil."
+  },
+  {
+    "id": "expo-01",
+    "categoria": "Exposição e Headers",
+    "eixo_disciplina": "Segurança de Redes",
+    "pergunta": "Todo o tráfego da aplicação é servido exclusivamente via HTTPS com redirecionamento de HTTP e HSTS?",
+    "severidade_padrao": "alta",
+    "recomendacao_padrao": "Habilitar TLS válido, redirecionar HTTP para HTTPS e enviar o header Strict-Transport-Security."
+  },
+  {
+    "id": "expo-02",
+    "categoria": "Exposição e Headers",
+    "eixo_disciplina": "Segurança de Aplicações Web e Móveis",
+    "pergunta": "Headers de proteção contra XSS e clickjacking (CSP, X-Content-Type-Options, X-Frame-Options) estão configurados?",
+    "severidade_padrao": "media",
+    "recomendacao_padrao": "Definir Content-Security-Policy restritiva, X-Content-Type-Options: nosniff e X-Frame-Options: DENY."
+  },
+  {
+    "id": "expo-03",
+    "categoria": "Exposição e Headers",
+    "eixo_disciplina": "Segurança de Redes",
+    "pergunta": "A política de CORS restringe origens permitidas em vez de aceitar wildcard (*) com credenciais?",
+    "severidade_padrao": "alta",
+    "recomendacao_padrao": "Configurar Access-Control-Allow-Origin apenas com os domínios confiáveis da aplicação."
+  },
+  {
+    "id": "expo-04",
+    "categoria": "Exposição e Headers",
+    "eixo_disciplina": "Segurança de Redes",
+    "pergunta": "Headers que revelam versão do servidor/framework (Server, X-Powered-By) foram removidos ou ocultados?",
+    "severidade_padrao": "baixa",
+    "recomendacao_padrao": "Remover ou mascarar headers Server e X-Powered-By no proxy reverso ou servidor web."
+  },
+  {
+    "id": "vali-01",
+    "categoria": "Validação e Erros",
+    "eixo_disciplina": "Projeto e Desenvolvimento de Código Seguro",
+    "pergunta": "Todas as consultas ao banco de dados utilizam queries parametrizadas ou prepared statements?",
+    "severidade_padrao": "critica",
+    "recomendacao_padrao": "Eliminar concatenação de strings em SQL e utilizar exclusivamente placeholders parametrizados."
+  },
+  {
+    "id": "vali-02",
+    "categoria": "Validação e Erros",
+    "eixo_disciplina": "Projeto e Desenvolvimento de Código Seguro",
+    "pergunta": "Entradas de usuário são validadas no backend quanto a tipo, tamanho máximo e formato esperado?",
+    "severidade_padrao": "alta",
+    "recomendacao_padrao": "Implementar validação explícita no servidor para todos os payloads, parâmetros de rota e query strings."
+  },
+  {
+    "id": "vali-03",
+    "categoria": "Validação e Erros",
+    "eixo_disciplina": "Segurança de Aplicações Web e Móveis",
+    "pergunta": "Dados renderizados na interface passam por escape/sanitização para prevenir XSS?",
+    "severidade_padrao": "alta",
+    "recomendacao_padrao": "Evitar inserção de HTML bruto (como dangerouslySetInnerHTML/innerHTML) e sanitizar conteúdos ricos."
+  },
+  {
+    "id": "vali-04",
+    "categoria": "Validação e Erros",
+    "eixo_disciplina": "Projeto e Desenvolvimento de Código Seguro",
+    "pergunta": "Mensagens de erro em produção ocultam stack traces, queries SQL e caminhos internos?",
+    "severidade_padrao": "media",
+    "recomendacao_padrao": "Retornar mensagens genéricas ao cliente e registrar detalhes técnicos apenas nos logs internos."
+  },
+  {
+    "id": "segr-01",
+    "categoria": "Segredos e Dados",
+    "eixo_disciplina": "Projeto e Desenvolvimento de Código Seguro",
+    "pergunta": "Credenciais, chaves de API e segredos JWT estão fora do código-fonte (em variáveis de ambiente ou cofre)?",
+    "severidade_padrao": "critica",
+    "recomendacao_padrao": "Remover segredos hardcoded do repositório, rotacionar chaves expostas e usar variáveis de ambiente."
+  },
+  {
+    "id": "segr-02",
+    "categoria": "Segredos e Dados",
+    "eixo_disciplina": "Segurança de Redes",
+    "pergunta": "Arquivos sensíveis (.env, .git, backups, dumps) estão bloqueados contra acesso público?",
+    "severidade_padrao": "critica",
+    "recomendacao_padrao": "Bloquear acesso a arquivos ocultos e diretórios internos na configuração do servidor web/proxy."
+  },
+  {
+    "id": "segr-03",
+    "categoria": "Segredos e Dados",
+    "eixo_disciplina": "Segurança de Aplicações Web e Móveis",
+    "pergunta": "Respostas de API filtram campos sensíveis (hashes de senha, tokens internos, documentos completos)?",
+    "severidade_padrao": "alta",
+    "recomendacao_padrao": "Usar structs/DTOs de saída explícitos para expor somente os campos necessários ao cliente."
+  },
+  {
+    "id": "segr-04",
+    "categoria": "Segredos e Dados",
+    "eixo_disciplina": "Projeto e Desenvolvimento de Código Seguro",
+    "pergunta": "Logs da aplicação evitam registrar senhas, tokens de acesso ou dados pessoais sensíveis?",
+    "severidade_padrao": "media",
+    "recomendacao_padrao": "Mascarar ou omitir credenciais, headers Authorization e dados sensíveis antes de gravar logs."
+  }
+]
