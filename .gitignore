@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.idea/
+*.db
+*.sqlite
+tsconfig.tsbuildinfo
+.DS_Store
