@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: ./backend
+    container_name: app-hardener-backend
+    environment:
+      PORTA: "8080"
+      CAMINHO_BANCO: "/data/app_hardener.db"
+      ORIGEM_CORS: "http://localhost:3000"
+    volumes:
+      - dados_sqlite:/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: app-hardener-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  dados_sqlite:
